@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selamat Ulang Tahun!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+        }
+        .font-heading {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+        }
+        .perspective { perspective: 1500px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; transform: scaleY(1); }
+            50% { opacity: 0.7; transform: scaleY(1.05); }
+        }
+        .animate-flicker {
+            animation: flicker 1.5s ease-in-out infinite;
+        }
+        @keyframes blowing {
+            0% { transform: scale(1, 1) skew(0deg, 0deg); opacity: 1; }
+            50% { transform: scale(0.5, 1.1) skew(15deg, 5deg); opacity: 0.8; }
+            100% { transform: scale(1, 1) skew(0deg, 0deg); opacity: 1; }
+        }
+        .animate-blowing {
+            animation: blowing 0.3s linear infinite;
+        }
+        @keyframes smoke {
+            0% { opacity: 0; transform: translateY(0) scale(0.5); }
+            50% { opacity: 0.6; }
+            100% { opacity: 0; transform: translateY(-40px) scale(1.5); }
+        }
+        .animate-smoke {
+            animation: smoke 2.5s ease-out forwards;
+        }
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fade-in 1s ease-out forwards;
+        }
+        @keyframes fall {
+            from { transform: translateY(-10vh) rotate(0deg); }
+            to { transform: translateY(110vh) rotate(720deg); }
+        }
+        .animate-fall {
+            animation: fall linear forwards;
+        }
+        @keyframes jiggle {
+            0%, 100% { transform: rotate(0deg) translateX(0); }
+            25% { transform: rotate(-2deg) translateX(-2px); }
+            50% { transform: rotate(2deg) translateX(2px); }
+            75% { transform: rotate(-1deg) translateX(-1px); }
+        }
+        .animate-jiggle {
+            animation: jiggle 0.4s ease-in-out;
+            transform-origin: 50% 50%;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
